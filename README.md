@@ -285,3 +285,35 @@ lose nothing.
 choice should survive a reload, an invalid saved value should fall back
 to 3, and a page load should still make only one request. Adding 20 to
 `ALLOWED_COUNTS` should then make it work with no HTML change.
+
+## Extra Credit: Project Explorer
+
+**Deployed app:** https://mojobatey.netlify.app/explore/
+
+A recruiter can search my projects by technology,
+see matching projects, and open a detail view without a page reload.
+Results (`/explore/?tech=python`) and details
+(`/explore/?tech=python&project=iot-analytics`) have shareable URLs that
+work when refreshed or pasted into a new tab. Back and Forward restore
+each view through `popstate`, and returning to the results restores the
+search term. The project list comes from `/projects.json`, which is
+generated at build time by `src/pages/projects.json.ts`.
+
+**Implementation** (`public/scripts/explorer.js`):
+- **Submit handler:** `handleSubmit()`, attached with
+  `form.addEventListener("submit", handleSubmit)`.
+- **fetch() call:** `method: "POST"`,
+  `headers: { "Content-Type": "application/json" }`, and
+  `body: JSON.stringify({ inputs: { tech } })`, sent to
+  `https://api.oq-134b.site/validate-inputs`.
+- **Response:** the code checks `response.ok`, reads the JSON, and uses
+  the returned `data.inputs.tech` to call `navigate()`. `navigate()`
+  pushes the new URL with `history.pushState`, and `render()` /
+  `showResults()` build the result view. On failure, the status shows an
+  error and a "Try again" button resubmits the form.
+
+**Without `preventDefault()`:** the browser would do a normal GET form
+submission and reload the page as `/explore/?tech=...`. The page would
+unload before the `fetch()` POST finished, so the endpoint's response
+would never be used, and the visitor would see a full page reload
+instead of an in-page view change.
