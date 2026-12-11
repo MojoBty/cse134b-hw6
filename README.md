@@ -4,9 +4,9 @@ A portfolio for **recruiters hiring for software engineering roles**. It
 is built with [Astro](https://astro.build) from one project at the
 repository root: one build produces the whole site.
 
-- **Deployed site:** https://YOUR-SITE.netlify.app/
-- **Projects index:** https://YOUR-SITE.netlify.app/projects/
-- **Web Component page:** https://YOUR-SITE.netlify.app/projects/iot-analytics/
+- **Deployed site:** [https://mojobatey.netlify.app/](https://mojobatey.netlify.app/)
+- **Projects index:** [https://mojobatey.netlify.app/projects](https://mojobatey.netlify.app/projects)
+- **Web Component page:** [https://mojobatey.netlify.app/projects/iot-analytics](https://mojobatey.netlify.app/projects/iot-analytics)
 
 ## Build and preview
 
@@ -79,9 +79,6 @@ title and summary, and rebuild. A missing required field stops the build
 with an error that names the file and field.
 
 ## Portfolio Walkthrough
-
-<!-- TODO(Mojo): write these answers in your own words after testing the
-deployed site. Refer to URLs, files, and what you observed. -->
 
 ### 1. Visitor task and design decisions
 
