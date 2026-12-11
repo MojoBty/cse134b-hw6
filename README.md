@@ -10,7 +10,7 @@ repository root: one build produces the whole site.
 
 ## Build and preview
 
-Tested with **Node 22.23.5** and npm 11.
+Tested with **Node 22.23.5** and npm 10.
 
 ```sh
 npm ci            # install the exact versions in package-lock.json
