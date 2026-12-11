@@ -52,12 +52,12 @@ The navigation is in `src/components/SiteNav.astro` and the footer is in
 `src/layouts/BaseLayout.astro`, which every page uses. To check: edit the
 footer text, run `npm run build`, and the change appears on every page:
 
-- https://YOUR-SITE.netlify.app/
-- https://YOUR-SITE.netlify.app/about/
-- https://YOUR-SITE.netlify.app/experience/
-- https://YOUR-SITE.netlify.app/contact/
-- https://YOUR-SITE.netlify.app/projects/
-- https://YOUR-SITE.netlify.app/projects/riffed/
+- [https://mojobatey.netlify.app/](https://mojobatey.netlify.app/)
+- [https://mojobatey.netlify.app/about/](https://mojobatey.netlify.app/about/)
+- [https://mojobatey.netlify.app/experience/](https://mojobatey.netlify.app/experience/)
+- [https://mojobatey.netlify.app/contact/](https://mojobatey.netlify.app/contact/)
+- [https://mojobatey.netlify.app/projects/](https://mojobatey.netlify.app/projects/)
+- [https://mojobatey.netlify.app/riffed/](https://mojobatey.netlify.app/riffed/)
 
 ### Part 2 — collection
 
@@ -71,8 +71,8 @@ third, `src/content/projects/outfitary.md`, was added by creating that
 one file, with no template changes (see the commit "Add Outfitary
 project entry"). After rebuilding:
 
-- It appears on the index: https://YOUR-SITE.netlify.app/projects/
-- It has its own page: https://YOUR-SITE.netlify.app/projects/outfitary/
+- It appears on the index: [https://mojobatey.netlify.app/projects/](https://mojobatey.netlify.app/projects/)
+- It has its own page: [https://mojobatey.netlify.app/projects/outfitary](https://mojobatey.netlify.app/projects/outfitary)
 
 To repeat the check, copy any file in `src/content/projects/`, change its
 title and summary, and rebuild. A missing required field stops the build
