@@ -261,6 +261,27 @@ mistakes. In return, we will not have broken pages shown to visitors.
 
 ### 5. AI code review
 
-![AI review of my code](docs/ai-review.png)
+<img src="docs/ai-review-1.png" alt="AI code review, part 1 of 3" width="600">
+<img src="docs/ai-review-2.png" alt="AI code review, part 2 of 3" width="600">
+<img src="docs/ai-review-3.png" alt="AI code review, part 3 of 3" width="600">
 
-TODO
+**What it recommended:** I shared the "Commits to show" control from
+`public/scripts/repo-activity.js`. The AI praised the comment explaining
+why `customElements.define` runs last. It suggested building the
+`<option>` elements from `ALLOWED_COUNTS` so the allowed counts live in
+one place.
+
+**Checking it against my code:** It was right that the counts are
+duplicated: `src/pages/projects/[slug].astro` hard-codes 3, 5, and 10.
+Its failure scenario was partly wrong, though. The `count` getter in
+`RepoActivity` also checks `ALLOWED_COUNTS`, so a new option like 20
+would show 3 commits right away, not only after a reload.
+
+**Adopt the suggestion:** The tradeoff is small, because the control is
+already hidden until the script runs, so visitors without JavaScript
+lose nothing.
+
+**How I'd verify it:** Each option should update the commit count, the
+choice should survive a reload, an invalid saved value should fall back
+to 3, and a page load should still make only one request. Adding 20 to
+`ALLOWED_COUNTS` should then make it work with no HTML change.
