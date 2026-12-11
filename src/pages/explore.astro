@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Project Explorer"
+  description="Find Mojo Batey's projects by technology."
+  scripts={["/scripts/explorer.js"]}
+>
+  <p class="back-link"><a href="/projects/">← All projects</a></p>
+
+  <h1>Project Explorer</h1>
+  <p>
+    Looking for experience with a specific technology? Search my
+    projects for a technology such as Python, SQL, or React.
+  </p>
+
+  <noscript>
+    <p>
+      The explorer needs JavaScript. You can browse every project on the
+      <a href="/projects/">projects page</a>.
+    </p>
+  </noscript>
+
+  <form id="explorer-form" novalidate>
+    <label for="tech">Technology</label>
+    <input id="tech" name="tech" type="text" required placeholder="e.g. Python">
+    <button type="submit">Find projects</button>
+  </form>
+
+  <p id="explorer-status" role="status"></p>
+  <button type="button" id="explorer-retry" hidden>Try again</button>
+
+  <section id="results-view" hidden aria-labelledby="results-heading">
+    <h2 id="results-heading">Results</h2>
+    <ul id="results-list" class="project-list"></ul>
+  </section>
+
+  <section id="detail-view" hidden aria-labelledby="detail-title">
+    <p class="back-link"><a id="back-to-results" href="/explore/">← Back to results</a></p>
+    <h2 id="detail-title" tabindex="-1"></h2>
+    <p id="detail-summary"></p>
+    <ul id="detail-tech"></ul>
+    <p><a id="detail-link" href="/projects/">Read the full project page</a></p>
+  </section>
+</BaseLayout>
