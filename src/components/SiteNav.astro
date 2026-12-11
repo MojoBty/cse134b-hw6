@@ -1,0 +1,38 @@
+---
+// Main navigation shared by every page through BaseLayout.astro.
+// Links are ordered by what a recruiter is most likely to look for.
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/experience/", label: "Experience" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
+];
+
+// Ignore a trailing slash so "/about" and "/about/" both match.
+const normalize = (path: string) => path.replace(/\/$/, "") || "/";
+const currentPath = normalize(Astro.url.pathname);
+
+// "Projects" stays marked on the index and on each project page.
+function currentState(href: string) {
+  const target = normalize(href);
+  if (target === currentPath) return "page";
+  if (target !== "/" && currentPath.startsWith(target + "/")) return "true";
+  return undefined;
+}
+---
+<nav aria-label="Main navigation">
+  <a class="site-name" href="/">Mojo Batey</a>
+  <ul>
+    {navLinks.map((link) => (
+      <li>
+        <a href={link.href} aria-current={currentState(link.href)}>
+          {link.label}
+        </a>
+      </li>
+    ))}
+    <li id="theme-control" hidden>
+      <button type="button" id="theme-toggle">Switch to dark theme</button>
+    </li>
+  </ul>
+</nav>

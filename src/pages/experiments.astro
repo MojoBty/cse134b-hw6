@@ -1,0 +1,280 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Experiments"
+  description="Coursework experiments: HTML media and graphics, a validated form demo, and an API widget."
+  scripts={["/scripts/fun-fact.js", "/scripts/contact-form.js"]}
+>
+  <h1>Experiments</h1>
+  <p>
+    These are small demos I built while learning web platform features
+    in CSE 134B. They are kept here for reference and are separate from
+    my portfolio projects.
+  </p>
+
+  <nav aria-label="Experiments on this page" class="page-toc">
+    <ul>
+      <li><a href="#fun-fact-section">API widget: random facts (HW 5)</a></li>
+      <li><a href="#form-demo">Form validation (HW 4)</a></li>
+      <li><a href="#html-features">HTML media and graphics</a></li>
+    </ul>
+  </nav>
+
+  <section id="fun-fact-section">
+    <h2>API Widget: Random Facts (HW 5)</h2>
+    <p>
+      <strong>What it demonstrates:</strong> a Web Component that fetches
+      JSON from the Useless Facts API, checks the response, renders it with
+      <code>textContent</code>, and offers a retry on failure. The button
+      below the card toggles an observed attribute and saves the choice in
+      <code>localStorage</code>.
+    </p>
+    <noscript>
+      <p>Enable JavaScript to load a fact from the API.</p>
+    </noscript>
+    <fun-fact id="fun-fact"></fun-fact>
+    <button type="button" id="fun-fact-toggle" aria-pressed="false" hidden>
+      Hide source
+    </button>
+  </section>
+
+  <section id="form-demo">
+
+    <h2>Contact Form Validation (HW 4)</h2>
+    <p id="form-note">
+      This demo sends your entries to a test endpoint. Use sample contact
+      information.
+    </p>
+      
+    <form class="contact-form"
+          action="https://httpbin.org/post"
+          method="post"
+          aria-describedby="form-note">
+        <fieldset>
+            <legend>Your Contact Information</legend>
+    
+            <label for="name">Name (required, 1-100 characters)</label>
+            <input type="text" id="name" name="name" autocomplete="name"
+                minlength="1" maxlength="100" required
+                aria-describedby="name-error">
+    
+            <label for="email">Email (required)</label>
+            <input type="email" id="email" name="email" autocomplete="email" required
+                aria-describedby="email-error">
+        </fieldset>
+      
+        <fieldset>
+            <legend>Your Message</legend>
+    
+            <label for="comments">Comments (required, 10-1000 characters)</label>
+            <textarea id="comments" name="comments" rows="6"
+                minlength="10" maxlength="1000" required
+                aria-describedby="comments-error"></textarea>
+        </fieldset>
+      
+        <input type="hidden" name="possible_bot" value="true">
+        <input type="hidden" name="form-errors" disabled>
+
+        <section id="form-errors" aria-labelledby="form-errors-heading" hidden>
+            <h3 id="form-errors-heading">Form errors</h3>
+            <section aria-label="Field errors" aria-live="polite">
+                <p id="name-error" hidden></p>
+                <p id="email-error" hidden></p>
+                <p id="comments-error" hidden></p>
+            </section>
+        </section>
+    
+        <section id="form-info" aria-labelledby="form-info-heading" hidden>
+            <h3 id="form-info-heading">Form information</h3>
+            <p id="comments-count"></p>
+        </section>
+      
+        <button type="submit">Send Message</button>
+    </form>
+    
+  </section>
+
+  <section id="html-features">
+    <h2>HTML Media and Graphics</h2>
+    <p>
+      <strong>What it demonstrates:</strong> native media elements with
+      text alternatives, canvas and SVG, templates, dialogs, custom
+      elements, and MathML.
+    </p>
+
+
+    <section>
+      <h3>Audio Introduction</h3>
+      <p>A short introduction to my portfolio.</p>
+
+      <audio controls preload="none">
+        <source src="/assets/introduction.mp3" type="audio/mpeg">
+        Your browser does not support embedded audio.
+      </audio>
+
+      <h4>Transcript</h4>
+      <p>
+        Hi, I'm Mojo, a computer science student at UC San Diego.
+        This portfolio shares my projects, experience, and
+        interests in software engineering.
+      </p>
+    </section>
+
+    <section>
+      <h3>Video Introduction</h3>
+      <p>A short, silent tour of my portfolio homepage.</p>
+
+      <video controls muted preload="none" width="480">
+        <source src="/assets/portfolio-tour.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+
+      <p>
+        Video description: The recording shows the homepage
+        introduction, featured projects section, engineering
+        experience section, and navigation links.
+      </p>
+    </section>
+
+    <section>
+      <h3>Canvas Drawing</h3>
+      <p>A simple rectangle drawn using JavaScript.</p>
+
+      <canvas id="drawing" width="300" height="150">
+        A solid rectangle.
+      </canvas>
+
+      <noscript>
+        <p>
+          JavaScript is disabled, so the canvas drawing is unavailable.
+          The demonstration draws a solid rectangle.
+        </p>
+      </noscript>
+    </section>
+
+    <section>
+      <h3>SVG Graphic</h3>
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 200 100" width="200" height="100"
+           role="img" aria-labelledby="svg-title">
+        <title id="svg-title">Two connected application components</title>
+        <rect x="10" y="25" width="60" height="50"
+              fill="none" stroke="black"></rect>
+        <line x1="70" y1="50" x2="130" y2="50"
+              stroke="black"></line>
+        <rect x="130" y="25" width="60" height="50"
+              fill="none" stroke="black"></rect>
+      </svg>
+      <p>
+        The connected boxes represent two components communicating
+        within an application.
+      </p>
+    </section>
+
+    <section>
+      <h3>HTML Template</h3>
+      <p>
+        A project template is stored in the page source.
+        Its contents are not displayed or inserted into the page.
+      </p>
+
+      <template id="project-template">
+        <article>
+          <h4>Project Name</h4>
+          <p>Project description.</p>
+        </article>
+      </template>
+    </section>
+
+    <section>
+      <h3>Static Dialog</h3>
+      <p>
+        This dialog is displayed using the open attribute.
+        It has no scripted interactions.
+      </p>
+
+      <dialog open aria-labelledby="dialog-title">
+        <h4 id="dialog-title">Demonstration Notice</h4>
+        <p>This is a static example of an HTML dialog.</p>
+      </dialog>
+    </section>
+
+    <section>
+      <h3>Custom Elements</h3>
+
+      <h4>Project Note</h4>
+      <project-note>
+        <p>
+          This custom element groups a note about a project.
+          Its element-specific CSS establishes a block and border.
+        </p>
+      </project-note>
+
+      <h4>Console Greeting</h4>
+      <p>
+        The hello-world element prints “Hello World!” to the browser
+        console without changing the page content.
+      </p>
+      <hello-world></hello-world>
+    </section>
+
+    <section>
+        <h3>Embedded Page</h3>
+        <p>A preview of my portfolio homepage.</p>
+        <iframe src="/"
+                title="Portfolio homepage preview"
+                width="600"
+                height="400"></iframe>
+      </section>
+      
+      <section>
+        <h3>Progress Indicator</h3>
+        <p>This static example represents a task with three of five steps complete.</p>
+        <label for="sample-progress">Sample task progress:</label>
+        <progress id="sample-progress" value="3" max="5">60%</progress>
+      </section>
+
+      <section>
+        <h3>MathML: Mass-Energy Equivalence</h3>
+        <p>Einstein's mass-energy equivalence formula:</p>
+      
+        <math display="block">
+          <mi>E</mi>
+          <mo>=</mo>
+          <mi>m</mi>
+          <msup>
+            <mi>c</mi>
+            <mn>2</mn>
+          </msup>
+        </math>
+      
+        <h4>Why MathML Was Hard to Use</h4>
+        <p>
+          MathML has inconsistent browser support for previous versions. For
+          Chrome, versions 25-96 didn't support it at all, with full support
+          coming back since version 109. The same went for Edge, and Internet
+          Explorer never supported MathML. Since Chrome was the most widely 
+          used browser, developers couldn’t rely on MathML and used JavaScript 
+          libraries like MathJax or images of equations instead,
+          until Chromium added support in 2023.
+        </p>
+      </section>
+  
+  </section>
+
+  <script is:inline>
+    const canvas = document.getElementById("drawing");
+    const context = canvas.getContext("2d");
+    context.fillRect(25, 25, 150, 75);
+
+    customElements.define(
+      "hello-world",
+      class extends HTMLElement {
+        connectedCallback() {
+          console.log("Hello World!");
+        }
+      }
+    );
+  </script>
+</BaseLayout>

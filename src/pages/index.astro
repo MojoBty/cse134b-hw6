@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getSortedProjects, projectUrl } from "../lib/projects";
+
+const projects = await getSortedProjects();
+---
+<BaseLayout
+  title="Home"
+  description="Mojo Batey's software engineering portfolio: projects, internship experience, and contact information."
+>
+  <section class="home-intro" aria-labelledby="intro-title">
+    <img
+      class="profile-photo"
+      src="/assets/profile.png"
+      width="320" height="180"
+      alt="Mojo Batey"
+    >
+
+    <h1 id="intro-title">Hi, I'm Mojo.</h1>
+
+    <div class="intro-text">
+      <p>
+        I'm a computer science student at UC San Diego looking for
+        software engineering roles. I build full-stack applications and
+        like understanding the systems behind them.
+      </p>
+      <p class="intro-actions">
+        <a class="button-link" href="/projects/">View my projects</a>
+        <a href="/contact/">Contact me</a>
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <ul class="project-list compact">
+      {projects.map((project) => (
+        <li>
+          <a href={projectUrl(project.id)}>{project.data.title}</a>
+          <span> — {project.data.summary}</span>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/projects/">All projects with details and source code</a></p>
+  </section>
+
+  <section aria-labelledby="experience-heading">
+    <h2 id="experience-heading">Engineering Experience</h2>
+    <p>
+      At Veeva Systems, I worked on document platform features and
+      internal developer tools. At AS Graphic Studio, I collaborate
+      with designers to build websites for events and organizations on
+      campus.
+    </p>
+    <p><a href="/experience/">Read about my experience</a></p>
+  </section>
+
+  <section aria-labelledby="about-heading">
+    <h2 id="about-heading">Get to Know Me</h2>
+    <p>
+      Learn about my background, how I approach engineering, and my
+      goals as a developer.
+    </p>
+    <p><a href="/about/">More about me</a></p>
+  </section>
+</BaseLayout>

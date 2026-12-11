@@ -1,0 +1,75 @@
+---
+// One shared template for every project detail page. getStaticPaths()
+// turns each entry in src/content/projects/ into /projects/<file-name>/.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { render } from "astro:content";
+import { getSortedProjects } from "../../lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getSortedProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { title, summary, technologies, repo } = project.data;
+const { Content } = await render(project);
+const repoUrl = repo ? `https://github.com/${repo}` : null;
+---
+<BaseLayout
+  title={title}
+  description={summary}
+  mainClass="project-page"
+  scripts={repo ? ["/scripts/repo-activity.js"] : []}
+>
+  <p class="back-link"><a href="/projects/">← All projects</a></p>
+
+  <h1>{title}</h1>
+  <p class="lead">{summary}</p>
+
+  <section aria-labelledby="tech-heading">
+    <h2 id="tech-heading">Technologies</h2>
+    <ul>
+      {technologies.map((tech) => <li>{tech}</li>)}
+    </ul>
+  </section>
+
+  {repo && repoUrl && (
+    <section class="card activity-section" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Source Code and Recent Activity</h2>
+      <p>
+        Want to review the code? The repository is
+        <a href={repoUrl}>{repo} on GitHub</a>. The list below shows its
+        latest commits, loaded live from GitHub, so you can see what
+        changed most recently and jump straight to any change.
+      </p>
+
+      <p class="activity-control" hidden>
+        <label for="commit-count">Commits to show</label>
+        <select id="commit-count">
+          <option value="3">3</option>
+          <option value="5">5</option>
+          <option value="10">10</option>
+        </select>
+      </p>
+
+      <repo-activity repo={repo} count="3"></repo-activity>
+
+      <noscript>
+        <p>
+          Recent commits load with JavaScript. You can browse the full
+          history on GitHub:
+          <a href={`${repoUrl}/commits`}>commit history for {repo}</a>.
+        </p>
+      </noscript>
+    </section>
+  )}
+
+  <div class="project-body">
+    <Content />
+  </div>
+
+  <p class="back-link"><a href="/projects/">← Back to all projects</a></p>
+</BaseLayout>

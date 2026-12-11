@@ -1,0 +1,39 @@
+---
+// Projects index: one card per entry in src/content/projects/.
+// Adding a Markdown file there adds a card here on the next build.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getSortedProjects, projectUrl } from "../../lib/projects";
+
+const projects = await getSortedProjects();
+---
+<BaseLayout
+  title="Projects"
+  description="Software projects by Mojo Batey, with the technologies used and links to source code."
+>
+  <h1>Projects</h1>
+
+  <p>
+    I built these projects to solve specific problems from scratch. Each
+    page covers what I contributed, the technical focus, and what I
+    learned. Pages for projects with public code also show recent
+    commits from GitHub.
+  </p>
+
+  <ul class="project-list">
+    {projects.map((project) => (
+      <li>
+        <article class="card project-card">
+          <h2>
+            <a href={projectUrl(project.id)}>{project.data.title}</a>
+          </h2>
+          <p>{project.data.summary}</p>
+          <p class="tech-line">
+            <span class="visually-hidden">Technologies: </span>
+            {project.data.technologies.join(" · ")}
+          </p>
+          {project.data.repo && <p class="tech-line">Public source code on GitHub</p>}
+        </article>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

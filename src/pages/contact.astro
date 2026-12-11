@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// TODO(Mojo): replace with the address you want recruiters to use.
+const email = "you@example.com";
+---
+<BaseLayout
+  title="Contact"
+  description="Contact Mojo Batey about software engineering internships and new-grad roles."
+>
+  <h1>Contact Me</h1>
+
+  <p>
+    I'm looking for software engineering opportunities. Feel free to
+    reach out about a role, a project, or anything on this site.
+  </p>
+
+  <section>
+    <h2>Email</h2>
+    <p><a href={`mailto:${email}`}>{email}</a></p>
+  </section>
+
+  <section>
+    <h2>Code</h2>
+    <p>
+      My public repositories are on
+      <a href="https://github.com/MojoBty">GitHub (MojoBty)</a>.
+      Each <a href="/projects/">project page</a> links to its source
+      when the code is public.
+    </p>
+  </section>
+
+  <section>
+    <h2>Location</h2>
+    <p>San Diego, California, United States</p>
+  </section>
+</BaseLayout>
